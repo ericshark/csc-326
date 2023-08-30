@@ -2,108 +2,227 @@
 #include <vector>
 using namespace std;
 
-class node{
-    public:
+class node
+{
+public:
     int value;
-    node* next;
-    node(int value){
-        this->value=value;
-        next =nullptr;
+    node *next;
+    node(int value)
+    {
+        this->value = value;
+        next = nullptr;
     }
 };
-class LinkedList{
-    private:
-        node* head;
-        node* tail;
-        int length;
+class LinkedList
+{
+private:
+    node *head;
+    node *tail;
+    int length;
 
-        public:
-        LinkedList(int value){
-            node* newNode = new node(value);
-            head=newNode;
-            tail=newNode;
-            length= 1;
-        }
-        ~LinkedList(){
-            node* temp=head;
-            while(head){
-                head=head->next;
-                delete temp;
-                temp=head;
-            }
-        }
-        void Append(int value){
-            node* newNode= new node(value);
-            if(length==0){
-                head=newNode;
-                tail=newNode;
-            }
-            else{
-                tail->next = newNode;
-                tail=newNode;
-            }
-            length++;
-        }
-
-        void deleteLast(){
-            if(length==0) return;
-            node *temp=head;
-            if (length==1){
-                head = nullptr;
-                tail = nullptr;
-            }else{
-            node *pre = head;
-            while(temp->next){
-                pre=temp;
-                temp=temp->next;
-            }
-            tail=pre;
-            tail->next = nullptr;
-            }
-            length--;
-         
+public:
+    LinkedList(int value)
+    {
+        node *newNode = new node(value);
+        head = newNode;
+        tail = newNode;
+        length = 1;
+    }
+    ~LinkedList()
+    {
+        node *temp = head;
+        while (head)
+        {
+            head = head->next;
             delete temp;
-}
-
-
-    void printList(){
-    node* temp = head;
-    while (temp){
-        cout<< temp->value << endl;
-        temp = temp->next;
+            temp = head;
+        }
     }
-}
+    void Append(int value)
+    {
+        node *newNode = new node(value);
+        if (length == 0)
+        {
+            head = newNode;
+            tail = newNode;
+        }
+        else
+        {
+            tail->next = newNode;
+            tail = newNode;
+        }
+        length++;
+    }
+    void prepend(int value)
+    {
+        node *newNode = new node(value);
+        if (length == 0)
+        {
+            head = newNode;
+            tail = newNode;
+        }
+        else
+        {
+            newNode->next = head;
+            head = newNode;
+        }
+        length++;
+    }
 
-void getHead(){
-    cout << "Head: " << head->value<<endl;
-}
+    void deleteLast()
+    {
+        if (length == 0)
+            return;
+        node *temp = head;
+        if (length == 1)
+        {
+            head = nullptr;
+            tail = nullptr;
+        }
+        else
+        {
+            node *pre = head;
+            while (temp->next)
+            {
+                pre = temp;
+                temp = temp->next;
+            }
+            tail = pre;
+            tail->next = nullptr;
+        }
+        length--;
+        delete temp;
+    }
 
-void getTail(){
-    cout << "Tail: " << tail->value<< endl;
-}
-void getLength(){
-    cout << "Length: " << length<< endl;
-}
+    void deletefirst()
+    {
+        if (length == 0)
+        {
+            return;
+        }
+        node *temp = head;
+        if (length == 1)
+        {
+            head = nullptr;
+            tail = nullptr;
+        }
+        else
+        {
+            head = head->next;
+        }
+        delete temp;
+        ;
+        length--;
+    }
 
+    void printList()
+    {
+        node *temp = head;
+        while (temp)
+        {
+            cout << temp->value << endl;
+            temp = temp->next;
+        }
+    }
+
+    void getHead()
+    {
+        cout << "Head: " << head->value << endl;
+    }
+
+    void getTail()
+    {
+        cout << "Tail: " << tail->value << endl;
+    }
+    void getLength()
+    {
+        cout << "Length: " << length << endl;
+    }
+
+    node *get(int index)
+    {
+        node *newnode = head;
+        if (index < 0 || index > length)
+            return nullptr;
+        else
+        {
+            for (int i = 0; i < index; i++)
+            {
+                newnode = newnode->next;
+            }
+        }
+        return newnode;
+    }
+    bool set(int index, int value)
+    {
+        node *newnode = get(index);
+        if (newnode)
+        {
+            newnode->value = value;
+            return true;
+        }
+        return false;
+    }
+
+    bool insert(int index, int value)
+{
+    if(index == 0 ){
+        prepend(value);
+        return true;
+    }
+    if(index== length){
+        Append(value);
+        return true;
+    }
+        if (index < 0 || index > length)
+            return false;
+    else{
+        node* newnode= new node(value);
+        node* temp=get(index-1);
+        newnode->next=temp->next;
+        temp->next = newnode;
+        length++;
+    return true;
+    }
+    }
+    void deletenode(int index){
+        if(index<0||index>=length)
+        return;
+        if(index==0)return deletefirst();
+        if (index==length-1)return deleteLast();
+        
+        else{
+        
+        node* prev= get(index-1);
+        node *newnode = prev->next;
+        prev->next=newnode->next;
+        delete newnode;
+
+        length--;
+        }
+        return;
+    }
 };
 
 
 
+int main()
+{
 
-int main(){
-
-    LinkedList* MyFirst= new LinkedList(1);
+    LinkedList *MyFirst = new LinkedList(1);
 
     MyFirst->Append(2);
+    MyFirst->Append(3);
+    MyFirst->Append(4);
+    MyFirst->Append(5);
 
     MyFirst->printList();
-    cout << "after delete last"<< endl;
+    cout << "Results: " << endl;
 
-    MyFirst->deleteLast();
+     MyFirst->deletenode(2);
+    cout << endl;
 
     MyFirst->printList();
-
-
 
     return 0;
 }
