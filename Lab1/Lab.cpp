@@ -18,7 +18,7 @@ int main()
     int num, code, comments;
     cout << "Programmer Progress" << endl;
     cout << left << setw(10) << "Progress" << setw(15) << "Lines of Code" << setw(15) << "Lines of Comments" << endl;
-    stats students[10];
+    stats students[11];
 
     bool flag = false;
     int wtotal;
@@ -67,8 +67,9 @@ int main()
     int z = 1;
     while (wtotal > ltotal)
     {
-
         ltotal += students[z].code;
+        if (wtotal < ltotal)
+            break;
         z++;
     }
     cout << "It took programmers 1 through " << z << " to produce more then the winner" << endl;
