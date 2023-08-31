@@ -18,7 +18,7 @@ int main()
     int num, code, comments;
     cout << "Programmer Progress" << endl;
     cout << left << setw(10) << "Progress" << setw(15) << "Lines of Code" << setw(15) << "Lines of Comments" << endl;
-    stats students[11];
+    stats students[11]={};
 
     bool flag = false;
     int wtotal;
