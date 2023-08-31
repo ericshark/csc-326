@@ -165,46 +165,66 @@ public:
     }
 
     bool insert(int index, int value)
-{
-    if(index == 0 ){
-        prepend(value);
-        return true;
-    }
-    if(index== length){
-        Append(value);
-        return true;
-    }
+    {
+        if (index == 0)
+        {
+            prepend(value);
+            return true;
+        }
+        if (index == length)
+        {
+            Append(value);
+            return true;
+        }
         if (index < 0 || index > length)
             return false;
-    else{
-        node* newnode= new node(value);
-        node* temp=get(index-1);
-        newnode->next=temp->next;
-        temp->next = newnode;
-        length++;
-    return true;
+        else
+        {
+            node *newnode = new node(value);
+            node *temp = get(index - 1);
+            newnode->next = temp->next;
+            temp->next = newnode;
+            length++;
+            return true;
+        }
     }
-    }
-    void deletenode(int index){
-        if(index<0||index>=length)
-        return;
-        if(index==0)return deletefirst();
-        if (index==length-1)return deleteLast();
-        
-        else{
-        
-        node* prev= get(index-1);
-        node *newnode = prev->next;
-        prev->next=newnode->next;
-        delete newnode;
+    void deletenode(int index)
+    {
+        if (index < 0 || index >= length)
+            return;
+        if (index == 0)
+            return deletefirst();
+        if (index == length - 1)
+            return deleteLast();
 
-        length--;
+        else
+        {
+
+            node *prev = get(index - 1);
+            node *newnode = prev->next;
+            prev->next = newnode->next;
+            delete newnode;
+
+            length--;
         }
         return;
     }
+    void reverse()
+    {
+        node *temp = head;
+        node *before = nullptr;
+        node *after = head->next;
+        head = tail;
+        tail = temp;
+        for (int i = 0; i < length; i++)
+        {
+            after = temp->next;
+            temp->next = before;
+            before = temp;
+            temp = after;
+        }
+    }
 };
-
-
 
 int main()
 {
@@ -219,7 +239,7 @@ int main()
     MyFirst->printList();
     cout << "Results: " << endl;
 
-     MyFirst->deletenode(2);
+    MyFirst->reverse();
     cout << endl;
 
     MyFirst->printList();
