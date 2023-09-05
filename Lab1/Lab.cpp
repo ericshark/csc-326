@@ -5,7 +5,6 @@ using namespace std;
 
 struct stats
 {
-    int id;
     int code;
     int comments;
 };
@@ -20,7 +19,6 @@ int main()
     cout << left << setw(10) << "Progress" << setw(15) << "Lines of Code" << setw(15) << "Lines of Comments" << endl;
     stats students[10] = {0};
 
-    bool flag = false;
     int wtotal;
     int winner;
 
@@ -42,10 +40,7 @@ int main()
 
     for (int i = 1; i <= 10; i++)
     {
-        cout << left << setw(10) << i << setw(15);
-
-        cout << students[i - 1].code;
-        cout << endl;
+        cout << left << setw(10) << i << setw(15)<< students[i - 1].code << endl;
     }
     int ltotal = 0;
     int z = 1;
