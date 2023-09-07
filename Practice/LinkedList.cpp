@@ -41,17 +41,16 @@ public:
     void Append(int value)
     {
         node *newNode = new node(value);
-        if (length == 0)
-        {
-            head = newNode;
-            tail = newNode;
+        if(length==0){
+            head=newNode;
+            tail=newNode;
+            length+1;
         }
-        else
-        {
-            tail->next = newNode;
-            tail = newNode;
+        else{
+            tail->next=newNode;
+            tail=newNode;
+            length++;
         }
-        length++;
     }
     void prepend(int value)
     {
