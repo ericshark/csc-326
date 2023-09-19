@@ -2,37 +2,29 @@
 #include <iomanip>
 using namespace std;
 
-class car
+int sum(int arr[], int size)
 {
-private:
-    int hor, torque, w;
-
-public:
-    car();
-    car(int hp, int tor, int weight) : hor(hp), torque(tor), w(weight) {}
-    car(const car &t) : hor(t.hor), torque(t.torque), w(t.w) {}
-
-    int getHor()
+    int sum = 0;
+    for (int i = 0; i < size; i++)
     {
-        return hor;
+        sum += arr[i];
     }
-    int getw()
-    {
-        return w;
-    }
-    friend ostream &operator<<(ostream& out, const car &c){
-        out<< c.hor<< c.torque<<c.w;
-        return out;
-    }
-};
+    return sum;
+}
+int sumg(int arr[], int size)
+{
+    if (size == 1)
+        return arr[0];
+
+    return arr[size - 1] + sumg(arr, size - 1);
+}
 
 int main()
 {
 
-    car stang(10, 15, 20);
-    car bmw(stang);
-
-    cout << bmw;
+    int arr[5] = {1, 2, 3, 4, 5};
+    int size = 5;
+    cout << sumg(arr, 5);
 
     return 0;
 }
