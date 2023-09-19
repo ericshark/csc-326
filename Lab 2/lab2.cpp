@@ -7,7 +7,7 @@ int times = 0;
 double power(double x, double n)
 {
     if (n == 1)
-        return x;
+        return 1;
     times++;
 
     return power(x, n - 1) * x;
@@ -30,7 +30,7 @@ void rInsort(int arr[], int s, int e)
     if (s >= e)
         return;
 
-    if (s>0&&arr[s] < arr[s - 1])
+    if (s > 0 && arr[s] < arr[s - 1])
     {
         int swap = arr[s];
         arr[s] = arr[s - 1];
@@ -41,9 +41,19 @@ void rInsort(int arr[], int s, int e)
         rInsort(arr, s + 1, e);
 }
 
-void rrInsort(int arr[],int e){
+void rrInsort(int arr[], int n)
+{
+    if (n == 1)
+        return;
+    int k = arr[n - 1];
+    if (k < arr[n - 2])
+    {
+        arr[n - 1] = arr[n - 2];
+        arr[n - 2] = k;
+        n += 2;
+    }
 
-    
+    rrInsort(arr, n - 1);
 }
 
 int main()
@@ -60,8 +70,8 @@ int main()
     // cout << power(2, 63) << endl;
     // cout << times << endl;
 
-    int arr[5] = {8, 9, 1, 2, 3};
-    rInsort(arr, 1, 5);
+    int arr[5] = {5, 4, 3, 2, 1};
+    rrInsort(arr, 5);
 
     for (int i = 0; i < 5; i++)
     {
