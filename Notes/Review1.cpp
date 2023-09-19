@@ -31,6 +31,7 @@ public:
     }
 };
 
+
 // Constants for number of states and months
 const int nStates = 50;
 const int nMonths = 12;
