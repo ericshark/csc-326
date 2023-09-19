@@ -2,7 +2,7 @@
 #include <vector>
 using namespace std;
 
-class node
+struct node
 {
 public:
     int value;
@@ -38,17 +38,22 @@ public:
             temp = head;
         }
     }
+    node* getat(int k) const{}
+
+
     void Append(int value)
     {
         node *newNode = new node(value);
-        if(length==0){
-            head=newNode;
-            tail=newNode;
-            length+1;
+        if (length == 0)
+        {
+            head = newNode;
+            tail = newNode;
+            length = 1;
         }
-        else{
-            tail->next=newNode;
-            tail=newNode;
+        else
+        {
+            tail->next = newNode;
+            tail = newNode;
             length++;
         }
     }
@@ -137,6 +142,23 @@ public:
     {
         cout << "Length: " << length << endl;
     }
+    int manlength()
+    {
+        if (!head)
+            return 0;
+        else
+        {
+            node *temp = head;
+            int size = 0;
+
+            while (temp)
+            {
+                temp = temp->next;
+                size++;
+            }
+            return size;
+        }
+    }
 
     node *get(int index)
     {
@@ -224,6 +246,15 @@ public:
         }
     }
 };
+node* LinkedList::getat(int k)const{
+    if(k<=0||k>length){
+        node *temp = head;
+        for(int i=1;i<k;i++){
+            temp=temp->next;
+        }
+        return temp;
+    }
+};
 
 int main()
 {
@@ -242,6 +273,10 @@ int main()
     cout << endl;
 
     MyFirst->printList();
+    cout << endl;
+    MyFirst->getLength();
+    cout << endl;
+    cout << MyFirst->manlength();
 
     return 0;
 }
