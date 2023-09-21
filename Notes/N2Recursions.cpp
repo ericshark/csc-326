@@ -121,7 +121,7 @@ pair<int,int> fib3(int n){
 }
 
 int fib4(int n){
-    int Mem[n];
+    int Mem[1];
     if (n == 0)
     return Mem[0]=0;
     if (n == 1)

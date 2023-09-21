@@ -22,11 +22,12 @@ private:
     {
         int data;
         node *next;
-    } node *head = nullptr;
+    } ;
+    node *head = nullptr;
     int size;
     node *getat(int k) const;
 
-}
+};
 
 int LinkedList::GetLength() const
 {
@@ -44,8 +45,8 @@ int LinkedList::GetLength() const
         }
         return size;
     }
-}
-node *LinkedList::getat(int k) const
+};
+LinkedList::node *LinkedList::getat(int k) const
 {
     if (k <= 0 || k > size)
     {
@@ -54,7 +55,7 @@ node *LinkedList::getat(int k) const
         {
             temp = temp->next;
         }
-        return *temp;
+        return temp;
     }
 };
 
@@ -64,7 +65,7 @@ int LinkedList::Search(int key) const
         return 0;
     node *temp = head;
     int cnt = 0;
-    while (temp &&temp->data != = key)
+    while (temp &&temp->data != key)
     {
         cnt++;
         temp = temp->next;
@@ -108,7 +109,7 @@ void LinkedList::insert(int k,int x){
         }
         else{
             node* pre=getat(k);
-            temp->next=pre->next
+            temp->next=pre->next;
             pre->next=temp;
         }
     }
@@ -127,7 +128,7 @@ void LinkedList::insert2(int k, int x){
         else
         {
             node *pre = getat(k);
-            temp->next = pre->next
+            temp->next = pre->next;
             pre->next = temp;
         }
     }
