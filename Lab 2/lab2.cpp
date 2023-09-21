@@ -44,15 +44,14 @@ void rInsort(int arr[], int s, int e)
 void rrInsort(int arr[], int n)
 {
 
-    if (n == 2)
+    if (n == 1)
         return;
     int k = arr[n - 1];
     if (k < arr[n - 2])
     {
         arr[n - 1] = arr[n - 2];
         arr[n - 2] = k;
-        if ((n ) == n)
-            n += 2;
+        n += 2;
     }
 
     rrInsort(arr, n - 1);
