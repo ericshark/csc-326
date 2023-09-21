@@ -38,7 +38,7 @@ public:
             temp = head;
         }
     }
-    node* getat(int k) const{}
+
 
 
     void Append(int value)
@@ -142,24 +142,7 @@ public:
     {
         cout << "Length: " << length << endl;
     }
-    int manlength()
-    {
-        if (!head)
-            return 0;
-        else
-        {
-            node *temp = head;
-            int size = 0;
-
-            while (temp)
-            {
-                temp = temp->next;
-                size++;
-            }
-            return size;
-        }
-    }
-
+    
     node *get(int index)
     {
         node *newnode = head;
@@ -246,15 +229,7 @@ public:
         }
     }
 };
-node* LinkedList::getat(int k)const{
-    if(k<=0||k>length){
-        node *temp = head;
-        for(int i=1;i<k;i++){
-            temp=temp->next;
-        }
-        return temp;
-    }
-};
+
 
 int main()
 {
@@ -275,8 +250,7 @@ int main()
     MyFirst->printList();
     cout << endl;
     MyFirst->getLength();
-    cout << endl;
-    cout << MyFirst->manlength();
+
 
     return 0;
 }
