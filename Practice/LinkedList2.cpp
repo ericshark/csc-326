@@ -128,6 +128,7 @@ void LinkedList::insert2(int k, int x){
         else
         {
             node *pre = getat(k);
+        
             temp->next = pre->next;
             pre->next = temp;
         }
