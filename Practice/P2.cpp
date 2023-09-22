@@ -19,3 +19,14 @@ int sumg(int arr[], int size)
     return arr[size - 1] + sumg(arr, size - 1);
 }
 
+
+
+int main(){
+
+
+
+
+
+    return 0;  
+}
+
