@@ -106,12 +106,14 @@ void LinkedList::insert(int k,int x){
         if (k==0){
             temp->next=head;
             head=temp;
+           
         }
         else{
-            node* pre=getat(k);
+            node* pre=getat(k-1);
             temp->next=pre->next;
             pre->next=temp;
         }
+        size++;
     }
 }
 void LinkedList::insert2(int k, int x){
