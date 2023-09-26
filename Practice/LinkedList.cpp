@@ -36,10 +36,9 @@ public:
             head = head->next;
             delete temp;
             temp = head;
+     
         }
     }
-
-
 
     void Append(int value)
     {

@@ -13,63 +13,49 @@ double power(double x, double n)
     return power(x, n - 1) * x;
 }
 
-void insort(int arr[], int n)
-{
-    for (int i = 1; i < n; i++)
-    {
-        for (int j = i; j > 0 && arr[j] < arr[j - 1]; j--)
-        {
-            int swap = arr[j];
-            arr[j] = arr[j - 1];
-            arr[j - 1] = swap;
-        }
-    }
-}
-void rInsort(int arr[], int s, int e)
-{
-    if (s >= e)
-        return;
-
-    if (s > 0 && arr[s] < arr[s - 1])
-    {
-        int swap = arr[s];
-        arr[s] = arr[s - 1];
-        arr[s - 1] = swap;
-        rInsort(arr, s - 1, e);
-    }
-    else
-        rInsort(arr, s + 1, e);
-}
-
 void rrInsort(int arr[], int n)
 {
-
-    if (n == 1)
+    if (n <= 1)
         return;
-    int k = arr[n - 1];
-    if (k < arr[n - 2])
-    {
-        arr[n - 1] = arr[n - 2];
-        arr[n - 2] = k;
-        n += 2;
-    }
 
     rrInsort(arr, n - 1);
+
+    int key = arr[n - 1];
+    int j = n - 2;
+    while (j >= 0 && arr[j] > key)
+    {
+        arr[j + 1] = arr[j];
+        j--;
+    }
+    arr[j + 1] = key;
+}
+
+void hanoi(int n, char s, char a, char t)
+{
+    if (n == 1)
+    {
+        cout << "Move disk 1 from rod " << s << " to rod " << t << endl;
+        return;
+    }
+
+    hanoi(n - 1, s, t, a);
+    cout << "Move disk " << n << " from rod " << s << " to rod " << t << endl;
+    hanoi(n - 1, a, s, t);
 }
 
 int main()
 {
 
-    // cout << power(2, 8) << endl;
-    // cout << times << endl;
-    // cout << power(.2, 7) << endl;
-    // cout << times << endl;
-    // cout << power(6.2, 32) << endl;
-    // cout << times << endl;
-    // cout << power(2, 64) << endl;
-    // cout << times << endl;
-    // cout << power(2, 63) << endl;
-    // cout << times << endl;
+    cout << power(2, 8) << endl;
+    cout << times << endl;
+    cout << power(.2, 7) << endl;
+    cout << times << endl;
+    cout << power(6.2, 32) << endl;
+    cout << times << endl;
+    cout << power(2, 64) << endl;
+    cout << times << endl;
+    cout << power(2, 63) << endl;
+    cout << times << endl;
 
     int arr[5] = {5, 4, 3, 2, 1};
     rrInsort(arr, 5);
@@ -78,6 +64,14 @@ int main()
     {
         cout << arr[i] << " ";
     }
+
+    int numdisks;
+    cout << endl << "Enter the number of disks: ";
+    cin >> numdisks;
+
+    cout << "Tower of Hanoi are:" << endl
+         << endl;
+    hanoi(numdisks, 'A', 'B', 'C');
 
     return 0;
 }

@@ -15,6 +15,7 @@ public:
     void insert2(int k, int x);
     void delete1(int k, bool &success);
     void delete2(int k, bool success);
+    void PrintCircle()const;
     
 
 private:
@@ -135,6 +136,18 @@ void LinkedList::insert2(int k, int x){
             pre->next = temp;
         }
     }
+}
+
+void LinkedList::PrintCircle()const{
+    if(!head)return;
+    node* temp=head;
+
+    do{
+        cout << temp->data;
+        temp=temp->next;
+    }
+        while(temp!=head);
+    
 }
 
     int main()
