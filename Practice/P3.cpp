@@ -36,15 +36,7 @@ public:
         size++;
     }
 };
-void AList::Swap(int i, int j)
-{
-    if (i >= 0 && i < size && j >= 0 && j < size)
-    {
-        int swap = list[i];
-        list[i] = list[j];
-        list[j] = swap;
-    }
-}
+
 
 void AList::PrintA()
 {
@@ -93,6 +85,17 @@ void AList::retr(int k, int &x, bool &success)
         x = list[k];
     }
 }
+
+void AList::Swap(int i, int j)
+{
+    if (i >= 0 && i < size && j >= 0 && j < size)
+    {
+        int swap = list[i];
+        list[i] = list[j];
+        list[j] = swap;
+    }
+}
+
 void AList::Swap2(int i, int j)
 {
     if (i >= 0 && i < size && j >= 0 && j < size)
@@ -115,7 +118,6 @@ int main()
 
     AList Chain;
     bool flag;
-    int y;
     for (int i = 0; i < 6; i++)
     {
         Chain.add(i * i);
