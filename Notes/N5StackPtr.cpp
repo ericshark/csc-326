@@ -66,6 +66,7 @@ void PtrStack::gettop(int &x, bool& success){
         x=top->data;
     }
 }
+
 int postfix(char expression[]){
     PtrStack S; 
     int i=0;
@@ -112,6 +113,80 @@ int postfix(char expression[]){
     return num;
 }
 
+// 3+4+5 = 345++
+//  INFIX 3+(4+5*6)/7 = POSTFIX = + , ( , + , * ) / once you push last parenthesis pop until first paren
+//                               3 4 5 6 7
+//  3*4* (5+6)/ 7 *8
+//  postfix : 3 4 *  5 6 + * 7 / 8 *
+//  stack: *
+// pop first * then push next *
+//  then push ( +
+//  pop out everthing if top is equal or greater priority
+//  now we have ) so we pop until ( so 5 6 +
+//  stack : supposed to push / but the * is equal or greater is then / so we pop and do *
+//  then last * so / is equal so pop / then push * then pop *
+
+// Cnvert infix to postfix
+
+bool Isoperator(char a){
+    if(a=='+'||a=='*'||a=='/'||a=='-')return 1;
+    return 0;
+}
+int Priority(int a){
+
+}
+bool IsEmpty(){
+
+}
+void convertIntoPo( char infix[], char postfix[]){
+    int i= 0, j= 0;
+    while(infix[i]!='\0'){
+    if(!Isoperator(infix[i])){
+        postfix[j]= infix[i];
+        i++,j++;
+    }
+    else{
+        while(!IsEmpty()&& Priority(S.gettop)>=Priority(infix[i])){
+            postfix[j]=S.pop();
+            j++;
+        }
+        while(!S.IspEmpty()){
+            postfix[j]=S.pop();
+            j++;
+        }
+        S.push(infix[i]);
+        i++;
+
+        switch(infix[i]){
+            case '+':
+
+            break;
+            case '-':
+
+            break;
+            case '/':
+
+            break;
+            case '*':
+
+            break;
+            case '(':
+                    S.push(infix[i]);
+                    i++;
+            break;
+            case ')':
+                while(!S.IsEmpty()&& S.gettop()!='('){
+                    postfix[j]=S.pop();
+                    j++;
+                }
+
+            break;
+        }
+    }
+    }
+}
+//3 * 4 - 5 * (6+7/ 8)*9
+//3, 4, * 5 6 7 8 9 / + * 9 * -
 
 int main(){
 
