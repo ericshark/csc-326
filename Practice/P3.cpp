@@ -29,12 +29,21 @@ public:
     void Insert(int k, int x, bool &success);
     void PrintA();
     void Swap(int i, int j);
+    void retr(int k, int &x, bool &success);
     void add(int x)
     {
         list[size] = x;
         size++;
     }
 };
+    void AList::retr(int k, int& x, bool& success){
+        success=k>=0&&k<size;
+        if(success){
+        x=list[k];
+        }
+    }
+
+
 void AList::Swap(int i, int j)
 {
     if (i >= 0 && i < size && j >= 0 && j < size){
@@ -109,7 +118,7 @@ int main()
          << flag << endl;
     Chain.PrintA();
     cout << endl;
-    Chain.Swap();
+    Chain.Swap(2,4);
     Chain.PrintAll();
 
     return 0;
