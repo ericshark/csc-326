@@ -6,6 +6,7 @@ int times = 0;
 
 double power(double x, double n)
 {
+
     if (n == 1)
         return 1;
     times++;
@@ -48,12 +49,16 @@ int main()
 
     cout << power(2, 8) << endl;
     cout << times << endl;
+    times=0;
     cout << power(.2, 7) << endl;
     cout << times << endl;
+    times = 0;
     cout << power(6.2, 32) << endl;
     cout << times << endl;
+    times = 0;
     cout << power(2, 64) << endl;
     cout << times << endl;
+    times = 0;
     cout << power(2, 63) << endl;
     cout << times << endl;
 
@@ -66,7 +71,8 @@ int main()
     }
 
     int numdisks;
-    cout << endl << "Enter the number of disks: ";
+    cout << endl
+         << "Enter the number of disks: ";
     cin >> numdisks;
 
     cout << "Tower of Hanoi are:" << endl

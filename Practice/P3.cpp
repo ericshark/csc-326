@@ -25,10 +25,10 @@ public:
     }
 
     void Delete(int k, int &x, bool &success);
-
     void Insert(int k, int x, bool &success);
     void PrintA();
     void Swap(int i, int j);
+    void Swap2(int i, int j);
     void retr(int k, int &x, bool &success);
     void add(int x)
     {
@@ -92,13 +92,47 @@ void AList::Delete(int k, int &x, bool &success)
         size--;
     }
 }
+void AList::retr(int k, int &x, bool &success)
+{
+    success = k >= 0 && k < size;
+    if (success)
+    {
+        x = list[k];
+    }
+}
+
+void AList::Swap(int i, int j)
+{
+    if (i >= 0 && i < size && j >= 0 && j < size)
+    {
+        int swap = list[i];
+        list[i] = list[j];
+        list[j] = swap;
+    }
+}
+
+void AList::Swap2(int i, int j)
+{
+    if (i >= 0 && i < size && j >= 0 && j < size)
+    {
+        int x, y;
+        bool flag;
+        int z;
+
+        retr(j, y, flag);
+        Delete(i, x, flag);
+
+        Insert(i, y, flag);
+        Delete(j, z, flag);
+        Insert(j, x, flag);
+    }
+}
 
 int main()
 {
 
     AList Chain;
     bool flag;
-    int y;
     for (int i = 0; i < 6; i++)
     {
         Chain.add(i * i);
@@ -118,7 +152,7 @@ int main()
          << flag << endl;
     Chain.PrintA();
     cout << endl;
-    Chain.Swap(2,4);
+    Chain.Swap();
     Chain.PrintAll();
 
     return 0;
