@@ -152,6 +152,7 @@ int main()
     cout << endl;
     reverse(z);
     cout << endl;
+    
     cout << "Input the highest degree of your polynomial" << endl;
     int deg;
     cin >> deg;
