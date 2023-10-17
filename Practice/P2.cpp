@@ -240,36 +240,29 @@ public:
 
         return slow;
     }
-    void dup()
+    void delodd()
     {
-        node *curr = head;
-        int currIndex = 0;
+        if(!head)return;
 
-        while (curr && curr->next)
-        {
-            node *runner = curr;   // Start runner from curr
-            int i = currIndex + 1; // Adjust starting index for runner
-
-            while (runner && runner->next)
-            {
-                if (curr->value == runner->next->value)
-                {
-                    // Delete node after runner
-                    node *temp = runner->next;
-                    runner->next = runner->next->next;
-                    delete temp;
-                    length--;
-                }
-                else
-                {
-                    // Only move runner and increment i if no deletion happened
-                    runner = runner->next;
-                    i++;
-                }
+        node *temp = head;
+        node *pre = head;
+        if(temp){
+            head=head->next;
+            delete temp;
+            temp=head;
+        }
+        int i=2;
+        while(temp){
+            if(i%2!=0){
+                pre->next=temp->next;
+                delete temp;
+                temp=pre->next;
             }
-
-            curr = curr->next;
-            currIndex++;
+            else{
+                pre=temp;
+                temp=pre->next;
+            }
+            i++;
         }
     }
 };
@@ -281,12 +274,15 @@ int main()
 
     MyFirst->Append(2);
     MyFirst->Append(3);
-    MyFirst->Append(3);
     MyFirst->Append(4);
+    MyFirst->Append(5);
+    MyFirst->Append(6);
+    MyFirst->Append(7);
+    MyFirst->Append(8);
 
     MyFirst->printList();
     cout << endl;
-   MyFirst->dup();
+   MyFirst->delodd();
    MyFirst->printList();
 
    return 0;
