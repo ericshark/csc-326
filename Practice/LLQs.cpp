@@ -124,7 +124,7 @@ public:
         node *temp = head;
         while (temp)
         {
-            cout << temp->value << endl;
+            cout << temp->value << " ";
             temp = temp->next;
         }
     }
@@ -232,7 +232,7 @@ public:
     {
         node *fast = head;
         node *slow = head;
-        while (fast !=nullptr&&fast->next!=nullptr)
+        while (fast != nullptr && fast->next != nullptr)
         {
             fast = fast->next->next;
             slow = slow->next;
@@ -242,28 +242,113 @@ public:
     }
     void delodd()
     {
-        if(!head)return;
+        if (!head)
+            return;
 
         node *temp = head;
         node *pre = head;
-        if(temp){
-            head=head->next;
+        if (temp)
+        {
+            head = head->next;
             delete temp;
-            temp=head;
+            temp = head;
         }
-        int i=2;
-        while(temp){
-            if(i%2!=0){
-                pre->next=temp->next;
+        int i = 2;
+        while (temp)
+        {
+            if (i % 2 != 0)
+            {
+                pre->next = temp->next;
                 delete temp;
-                temp=pre->next;
+                temp = pre->next;
             }
-            else{
-                pre=temp;
-                temp=pre->next;
+            else
+            {
+                pre = temp;
+                temp = pre->next;
             }
             i++;
         }
+    }
+    node *findKthFromEnd(int k)
+    {
+        node *slow = head;
+        node *fast = head;
+        int cnt = 0;
+        while (fast != nullptr)
+        {
+            fast = fast->next;
+            cnt++;
+            if (cnt > k)
+            {
+                slow = slow->next;
+            }
+        }
+        return slow;
+    }
+
+    void removeDuplicates()
+    {
+        if (!head->next)
+            return;
+        node *current = head;
+        node *runner = head;
+        node *temp;
+
+        while (current)
+        {
+            while (runner->next)
+            {
+                if (current->value == runner->next->value)
+                {
+                    temp = runner->next;
+                    runner->next = temp->next;
+                    delete temp;
+                }
+                else
+                {
+                    runner = runner->next;
+                }
+            }
+            current = current->next;
+            runner = current;
+        }
+    }
+
+    void reverseBetween(int m, int n)
+    {
+        if (m<0 | n> length)
+            return;
+        node *prev = head;
+        node *curr = head;
+        int cnt=0;
+        int* arr=new int[n];
+        for (int i = 0; i <= n; i++)
+        {
+            if(i>=m){
+                arr[cnt]=prev->value;
+                cnt++;
+            }
+            prev=prev->next;
+        }
+        for(int j=0;j<=n;j++){
+            if(j>=m){
+                curr->value=arr[--cnt];
+               
+            }
+            curr=curr->next;
+    }
+    delete[] arr;
+    }
+
+    void swapFirstLast()
+    {
+    if (length < 2)
+            return;
+    int head2 = head->value;
+    int tail2 = tail->value;
+    head->value = tail2;
+    tail->value = head2;
     }
 };
 
@@ -276,14 +361,14 @@ int main()
     MyFirst->Append(3);
     MyFirst->Append(4);
     MyFirst->Append(5);
-    MyFirst->Append(6);
-    MyFirst->Append(7);
-    MyFirst->Append(8);
+    // MyFirst->Append(8);
+    // MyFirst->Append(8);
+    // MyFirst->Append(8);
 
     MyFirst->printList();
     cout << endl;
-   MyFirst->delodd();
-   MyFirst->printList();
+    MyFirst->reverseBetween(1,3);
+    MyFirst->printList();
 
-   return 0;
+    return 0;
 }

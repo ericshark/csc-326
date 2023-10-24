@@ -1,57 +1,128 @@
 #include <iostream>
-#include <vector>
+
 using namespace std;
 
-struct node
+class Node
 {
 public:
     int value;
-    node *next;
-    node* prev;
-    node(int value)
+    Node *next;
+    Node *prev;
+
+    Node(int value)
     {
         this->value = value;
         next = nullptr;
-        prev=nullptr;
+        prev = nullptr;
     }
 };
-class LinkedList
+
+class DoublyLinkedList
 {
 private:
-    node *head;
-
+    Node *head;
+    Node *tail;
     int length;
 
 public:
-    LinkedList(int value)
+    DoublyLinkedList(int value)
     {
-        node *newNode = new node(value);
+        Node *newNode = new Node(value);
         head = newNode;
-      
+        tail = newNode;
         length = 1;
     }
-    void del(node* p){
-      if (p){
-        p->next->prev=p->prev;
-        p->prev->next=p->next;
-        delete p;
-      }
-    }
-    void insert(node*p){
-        node* newNode;
-        newNode->value=5;
-        
-        newNode->prev =p->prev;
-        newNode->next = p;
-        p->prev->next = newNode;
-        p->prev = newNode;
+
+    ~DoublyLinkedList()
+    {
+        Node *temp = head;
+        while (head)
+        {
+            head = head->next;
+            delete temp;
+            temp = head;
+        }
     }
 
+    void printList()
+    {
+        Node *temp = head;
+        if (temp == nullptr)
+        {
+            cout << "empty" << endl;
+            return;
+        }
+        while (temp->next != nullptr)
+        {
+            cout << temp->value << " <-> ";
+            temp = temp->next;
+        }
+        cout << temp->value << endl;
+    }
 
+    Node *getHead()
+    {
+        return head;
+    }
+
+    Node *getTail()
+    {
+        return tail;
+    }
+
+    int getLength()
+    {
+        return length;
+    }
+
+    void append(int value)
+    {
+        Node *newNode = new Node(value);
+        if (length == 0)
+        {
+            head = newNode;
+            tail = newNode;
+        }
+        else
+        {
+            tail->next = newNode;
+            newNode->prev = tail;
+            tail = newNode;
+        }
+        length++;
+    }
+
+   
+
+    bool isPalindrome()
+    {
+        if (length == 0 || length == 1)
+            return true;
+        Node *foward = head;
+        Node *backward = tail;
+
+        while (foward != backward && foward->prev != backward)
+        {
+            if (foward->value != backward->value)
+            {
+                return false;
+            }
+            foward = foward->next;
+            backward = backward->prev;
+        }
+        return true;
+    }
 };
 
-int main(){
+int main()
+{
 
+    DoublyLinkedList list2(2);
+    list2.append(2);
+    list2.append(2);
+    list2.append(1);
+
+    cout << list2.isPalindrome();
 
     return 0;
 }
