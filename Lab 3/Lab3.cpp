@@ -27,14 +27,15 @@ class ArrList
 {
 public:
     ArrList() : size(0){};
-    ArrList(int deg, int coe[]){
+    ArrList(int deg, int coe[])
+    {
         createpoly(deg, coe);
     }
 
     void createpoly(int d, int c[])
     {
         degree = d;
-        for (int i = 0; i < Max; i++)
+        for (int i = 0; i <=d; i++)
         {
             coe[i] = c[i];
             size++;
@@ -46,8 +47,10 @@ public:
         for (int i = degree; i >= 0; i--)
         {
             if (j == 0)
-            {
-                 cout << coe[j] << "x^" << i;
+            { 
+                if(coe[j])
+                
+                cout << coe[j] << "x^" << i;
                 j++;
                 continue;
             }
@@ -80,23 +83,24 @@ public:
     int solvepoly(int x)
     {
         int result = 0;
-        int j = degree;
-        for (int i = 0; i < size; i++)
+        for (int i = 0; i <= degree; i++)
         {
-            result += coe[i] * (pow(x, j));
-            j--;
+            result = result * x + coe[i];
         }
-
         return result;
     }
 
-    int getd(){
+    int getd()
+    {
         return degree;
     }
-    int getcoe(int index){
+    int getcoe(int index)
+    {
         return coe[index];
     }
-    private:
+ 
+
+private:
     int degree;
     int coe[Max];
     int size;
@@ -104,33 +108,36 @@ public:
 
 void Addpoly(ArrList C, ArrList D)
 {
-    int Cd=C.getd();
-    int Dd=D.getd();
+    int Cd = C.getd();
+    int Dd = D.getd();
     int coe[Max];
     int newDeg;
-    int i=0;
-    int Ci=0;
-    int Di=0;
-    if(Cd>Dd)
-    newDeg=Cd;
+    int i = 0;
+    int Ci = 0;
+    int Di = 0;
+    if (Cd > Dd)
+        newDeg = Cd;
     else
-    newDeg=Dd;
+        newDeg = Dd;
     while (Cd >= 0 || Dd >= 0)
     {
-        if(Cd>Dd){
-            coe[i]=C.getcoe(Ci);
+        if (Cd > Dd)
+        {
+            coe[i] = C.getcoe(Ci);
             i++;
             Ci++;
             Cd--;
         }
-        if(Dd>Cd){
+        if (Dd > Cd)
+        {
             coe[i] = D.getcoe(Di);
             i++;
             Di++;
             Dd--;
         }
-        if(Cd==Dd){
-            coe[i]=C.getcoe(Ci)+D.getcoe(Di);
+        if (Cd == Dd)
+        {
+            coe[i] = C.getcoe(Ci) + D.getcoe(Di);
             i++;
             Ci++;
             Di++;
@@ -138,7 +145,7 @@ void Addpoly(ArrList C, ArrList D)
             Dd--;
         }
     }
-    ArrList Poly3(newDeg,coe);
+    ArrList Poly3(newDeg, coe);
     Poly3.printpoly();
 }
 
@@ -152,7 +159,7 @@ int main()
     cout << endl;
     reverse(z);
     cout << endl;
-    
+
     cout << "Input the highest degree of your polynomial" << endl;
     int deg;
     cin >> deg;
@@ -173,8 +180,8 @@ int main()
     cout << endl;
     cout << "Now enter a number for varaible x: " << endl;
     cin >> x;
-    cout << "Here is the value of the polynomial: " << Poly.solvepoly(x)<< endl<<endl;
-
+    cout << "Here is the value of the polynomial: " << Poly.solvepoly(x) << endl
+         << endl;
 
     cout << "Now enter another polynomial in the same way in order to add to previous one:" << endl;
     ArrList Poly2;
@@ -193,12 +200,11 @@ int main()
     };
 
     Poly2.createpoly(deg2, arr2);
-    cout << "Here is your second polynomial: " <<endl;
+    cout << "Here is your second polynomial: " << endl;
     Poly2.printpoly();
-    cout<< endl;
-    cout << "Here are the two Polynomials added:"<< endl;
+    cout << endl;
+    cout << "Here are the two Polynomials added:" << endl;
     Addpoly(Poly, Poly2);
-
 
     return 0;
 }
