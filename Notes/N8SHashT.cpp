@@ -18,9 +18,13 @@ class hashT{
     void insert(int x){
         
     }
-
-
-
+    //linear probing , quadratic probing, double hashing
+    //make m a prime number that is not close to 2
+    //has with chains , or open addressing how do you draw this
+    void h(int key){
+        double k= sqrt(5)/2;
+int m= 7;
+    }
    
  private:
     struct node{
@@ -28,8 +32,12 @@ class hashT{
         node*next;
     };
     node* top;
-
 };
+
+
+//Performance= Time(CPU Time, Running Time= Asyptoptic running time= big O( ))= 
+
+
 
 
 int main(){
