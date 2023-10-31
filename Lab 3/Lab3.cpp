@@ -26,7 +26,7 @@ int const Max = 10;
 class ArrList
 {
 public:
-    ArrList() : size(0){};
+    ArrList() {};
     ArrList(int deg, int coe[])
     {
         createpoly(deg, coe);
@@ -38,7 +38,7 @@ public:
         for (int i = 0; i <=d; i++)
         {
             coe[i] = c[i];
-            size++;
+          
         }
     }
     void printpoly()
@@ -103,7 +103,7 @@ public:
 private:
     int degree;
     int coe[Max];
-    int size;
+ 
 };
 
 void Addpoly(ArrList C, ArrList D)
@@ -146,6 +146,7 @@ void Addpoly(ArrList C, ArrList D)
         }
     }
     ArrList Poly3(newDeg, coe);
+
     Poly3.printpoly();
 }
 

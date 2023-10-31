@@ -11,6 +11,10 @@ using namespace std;
 // to search for 44 you do modules 10 get 4 then search linked list for 44
 //Linked List H[10] then Insert(H,Key){k(key)  x=key%10}
 
+//Tine complexity  o() by def we want to find k and n such that t(n)<=k*n for N>=n
+//prove t(n)=3n+1 <=3n+n for n>=1
+//thus we find 4n  n>=1 by def k=4 n=1 such that t(n)<=kn for n>>n0
+
 
 class hashT{
     public:
