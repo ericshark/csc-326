@@ -321,34 +321,58 @@ public:
             return;
         node *prev = head;
         node *curr = head;
-        int cnt=0;
-        int* arr=new int[n];
+        int cnt = 0;
+        int *arr = new int[n];
         for (int i = 0; i <= n; i++)
         {
-            if(i>=m){
-                arr[cnt]=prev->value;
+            if (i >= m)
+            {
+                arr[cnt] = prev->value;
                 cnt++;
             }
-            prev=prev->next;
+            prev = prev->next;
         }
-        for(int j=0;j<=n;j++){
-            if(j>=m){
-                curr->value=arr[--cnt];
-               
+        for (int j = 0; j <= n; j++)
+        {
+            if (j >= m)
+            {
+                curr->value = arr[--cnt];
             }
-            curr=curr->next;
-    }
-    delete[] arr;
+            curr = curr->next;
+        }
+        delete[] arr;
     }
 
     void swapFirstLast()
     {
-    if (length < 2)
+        if (length < 2)
             return;
-    int head2 = head->value;
-    int tail2 = tail->value;
-    head->value = tail2;
-    tail->value = head2;
+        int head2 = head->value;
+        int tail2 = tail->value;
+        head->value = tail2;
+        tail->value = head2;
+    }
+//wrong
+    void delLarge()
+    {
+        node *prelarge;
+        node *temp = head;
+        prelarge->next = head;
+        if (!head)
+            return;
+        if (!head->next)
+            delete head;
+        while (temp)
+        {
+            if (prelarge->next->value < temp->value)
+            {
+                prelarge = temp;
+            }
+            temp = temp->next;
+        }
+        temp = prelarge->next;
+        prelarge->next = prelarge->next->next;
+        delete temp;
     }
 };
 
@@ -359,15 +383,15 @@ int main()
 
     MyFirst->Append(2);
     MyFirst->Append(3);
-    MyFirst->Append(4);
+    MyFirst->Append(10);
     MyFirst->Append(5);
-    // MyFirst->Append(8);
-    // MyFirst->Append(8);
-    // MyFirst->Append(8);
+    MyFirst->Append(8);
+    MyFirst->Append(8);
+    MyFirst->Append(8);
 
     MyFirst->printList();
     cout << endl;
-    MyFirst->reverseBetween(1,3);
+    MyFirst->delLarge();
     MyFirst->printList();
 
     return 0;
