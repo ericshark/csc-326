@@ -133,6 +133,7 @@ int main()
     List.SortedInsert(7);
     List.SortedInsert(9);
     List.SortedInsert(11);
+    cout << endl;
     List.SortedInsert(5);
     List.printList();
     List.SortedInsert(7);
@@ -141,18 +142,20 @@ int main()
     int c;
     List.SortedFind(3, c);
     cout << endl
-         << c << endl;
+         << "Heres the number at index 3: " << c << endl;
 
-    cout << List.SortedSearch(7);
+    cout << "Heres the index of number 7: " << List.SortedSearch(7);
 
     cout << endl
-         << List.getLength() << endl;
+         << "Heres the list size: " << List.getLength() << endl;
 
     bool s;
     int x;
     List.SortedDelete(2, x, s);
+    cout << "Heres the list after a 7 is deleted: " << endl;
     List.printList();
     cout << endl
+         << "Hears the index of number 7: "
          << List.SortedSearch(7) << endl;
 
     return 0;
