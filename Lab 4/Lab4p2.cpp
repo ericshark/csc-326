@@ -66,6 +66,7 @@ public:
         return -1;
     }
 
+    
     void SortedInsert(int x)
     {
         node *newNode = new node;
@@ -75,12 +76,27 @@ public:
             head = newNode;
             return;
         }
+        if (x < head->data)
+        {
+            newNode->next = head;
+            head = newNode;
+            return;
+        }
         node *temp = head;
+
         while (temp->next)
         {
-            if(temp->data==x){
-                cout<<endl<< "This number "<< x<<" already exists in the list so is not added" << endl;
+            if (temp->data == x)
+            {
+                cout << endl
+                     << "This number " << x << " already exists in the list so is not added" << endl;
                 return;
+            }
+            if (x < temp->next->data)
+            {
+                newNode->next = temp->next;
+                temp->next = newNode;
+                break;
             }
             temp = temp->next;
         }
@@ -137,6 +153,7 @@ int main()
     List.SortedInsert(7);
     List.SortedInsert(9);
     List.SortedInsert(11);
+    List.printList();
     cout << endl;
     List.SortedInsert(5);
     List.printList();
@@ -146,9 +163,9 @@ int main()
     int c;
     List.SortedFind(3, c);
     cout << endl
-         << "Heres the number at index 3: "<< c << endl;
+         << "Heres the number at element 3: "<< c << endl;
 
-    cout <<"Heres the index of number 7: "<< List.SortedSearch(7);
+    cout <<"Heres the element of number 7: "<< List.SortedSearch(7);
 
     cout << endl
         <<"Heres the list size: " << List.getLength() << endl;
@@ -158,7 +175,7 @@ int main()
     List.SortedDelete(2, x, s);
     cout <<"Heres the list after number 7 is deleted: "<< endl;
     List.printList();
-    cout << endl <<"Hears the index of number 7: "
+    cout << endl <<"Hears the element of number 7: "
          << List.SortedSearch(7) << endl;
 
     return 0;

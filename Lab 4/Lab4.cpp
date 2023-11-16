@@ -75,12 +75,25 @@ public:
             head = newNode;
             return;
         }
+        if (x < head->data)
+        {
+            newNode->next = head;
+            head = newNode;
+            return;
+        }
         node *temp = head;
+
         while (temp->next)
         {
+            if (x < temp->next->data)
+            {
+                newNode->next = temp->next;
+                temp->next = newNode;
+                break;
+            }
             temp = temp->next;
         }
-        temp->next = newNode;
+            temp->next = newNode;
     }
 
     void SortedDelete(int k, int &x, bool &success)
@@ -130,9 +143,11 @@ int main()
     LinkedList List;
 
     List.SortedInsert(5);
+    List.SortedInsert(3);
     List.SortedInsert(7);
     List.SortedInsert(9);
     List.SortedInsert(11);
+    List.printList();
     cout << endl;
     List.SortedInsert(5);
     List.printList();
@@ -142,20 +157,20 @@ int main()
     int c;
     List.SortedFind(3, c);
     cout << endl
-         << "Heres the number at index 3: " << c << endl;
+         << "Heres the number at element 3: " << c << endl;
 
-    cout << "Heres the index of number 7: " << List.SortedSearch(7);
+    cout << "Heres the element of number 7: " << List.SortedSearch(7);
 
     cout << endl
          << "Heres the list size: " << List.getLength() << endl;
 
     bool s;
     int x;
-    List.SortedDelete(2, x, s);
+    List.SortedDelete(3, x, s);
     cout << "Heres the list after a 7 is deleted: " << endl;
     List.printList();
     cout << endl
-         << "Hears the index of number 7: "
+         << "Heres the element of number 7: "
          << List.SortedSearch(7) << endl;
 
     return 0;
